@@ -29,7 +29,7 @@ public class MQSyncHandler {
 
     private final SyncController syncController;
     private final NotifyController notifyController;
-	private boolean shutdownReceived = false;
+
 	// SYNC messages are processed sequentially in a separate thread so that the listener thread stays free to receive
 	// FINALIZE/SHUTDOWN while a step is waiting for input values
 	private final ExecutorService stepExecutor = Executors.newSingleThreadExecutor(r -> {
@@ -64,17 +64,18 @@ public class MQSyncHandler {
     		LoggingHelper.info().log("current CP: " + syncMessage.getCommunicationPoint());
     	}
 
-    	if( syncMessage.getSimulationPhase() == SimulationPhase.SHUTDOWN ) {
-    		if( ! this.shutdownReceived ) {
-    			this.shutdownReceived  = true;
-    		}
-    		else {
-    			LoggingHelper.info().messageColor(Colors.ANSI_PURPLE)
-    			.log("ignoring  a further SHUTDOWN message, returning ... ");
-    			return;
-    		}
-    	}
-
+//    	if( syncMessage.getSimulationPhase() == SimulationPhase.SHUTDOWN ) {
+//    		if( ! this.shutdownReceived ) {
+//    			this.shutdownReceived  = true;
+//    		}
+//    		else {
+//    			LoggingHelper.info().messageColor(Colors.ANSI_PURPLE)
+//    			.log("ignoring  a further SHUTDOWN message, returning ... ");
+//    			return;
+//    		}
+//    	}
+//
+    	// if a FINALIZE or SHUTDOWN SYNC message is sent, first interrupt the waiting loop in SyncController.processStep() before processing the SYNC 
         if( syncMessage.getSimulationPhase() == SimulationPhase.FINALIZE || syncMessage.getSimulationPhase() == SimulationPhase.SHUTDOWN ) {
             this.syncController.abortWaiting();
         }
