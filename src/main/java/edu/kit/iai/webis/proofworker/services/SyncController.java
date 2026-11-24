@@ -100,7 +100,7 @@ public class SyncController {
 	 */
 	public void processStep(final SyncMessage syncMessage) {
 		if( syncMessage.getSimulationPhase() == SimulationPhase.FINALIZE || syncMessage.getSimulationPhase() == SimulationPhase.SHUTDOWN ) {
-			this.abortRequested = false;  // the running wait (if any) has already been interrupted
+			this.abortRequested = false;  // the running wait (if any) has already been interrupted. Allow FINALIZE to process with given settings
 		}
 		if( this.currentSimulationPhase != syncMessage.getSimulationPhase() ) {
 			this.currentSimulationPhase = syncMessage.getSimulationPhase();
