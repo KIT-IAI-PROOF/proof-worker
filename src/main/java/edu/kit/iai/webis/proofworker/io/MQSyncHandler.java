@@ -7,7 +7,6 @@ package edu.kit.iai.webis.proofworker.io;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import edu.kit.iai.webis.proofutils.Colors;
 import edu.kit.iai.webis.proofutils.LoggingHelper;
 import edu.kit.iai.webis.proofutils.MessageBuilder;
 import edu.kit.iai.webis.proofutils.helper.DateTimeHelper;
@@ -64,17 +63,6 @@ public class MQSyncHandler {
     		LoggingHelper.info().log("current CP: " + syncMessage.getCommunicationPoint());
     	}
 
-//    	if( syncMessage.getSimulationPhase() == SimulationPhase.SHUTDOWN ) {
-//    		if( ! this.shutdownReceived ) {
-//    			this.shutdownReceived  = true;
-//    		}
-//    		else {
-//    			LoggingHelper.info().messageColor(Colors.ANSI_PURPLE)
-//    			.log("ignoring  a further SHUTDOWN message, returning ... ");
-//    			return;
-//    		}
-//    	}
-//
     	// if a FINALIZE or SHUTDOWN SYNC message is sent, first interrupt the waiting loop in SyncController.processStep() before processing the SYNC 
         if( syncMessage.getSimulationPhase() == SimulationPhase.FINALIZE || syncMessage.getSimulationPhase() == SimulationPhase.SHUTDOWN ) {
             this.syncController.abortWaiting();
